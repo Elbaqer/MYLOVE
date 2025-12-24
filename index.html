@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ماريا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #d46a84; /* وردي غامق راقي */
+            --soft-pink: #fff0f3; /* وردي فاتح جداً */
+            --gold: #c5a059; /* ذهبي */
+            --text-color: #5a3e47; /* بني غامق للقراءة المريحة */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* خط أميري يعطي طابعاً روائياً وشعرياً */
+            font-family: 'Amiri', serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe6ea 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* خلفية ناعمة */
+        .bg-sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+                radial-gradient(circle at 90% 80%, rgba(212, 106, 132, 0.15) 40px, transparent 40px);
+            background-size: 100px 100px, 100% 100%;
+            animation: floatBackground 25s infinite linear;
+        }
+
+        /* شاشة الدخول */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 245, 247, 0.7);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(212, 106, 132, 0.2);
+            text-align: center;
+            border: 2px solid #fff;
+            max-width: 450px;
+            width: 90%;
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .login-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #eecdd5;
+            border-radius: 25px;
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 20px;
+            color: var(--primary);
+            background: #fffafa;
+            margin: 25px 0;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .login-input:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(212, 106, 132, 0.1); }
+
+        .btn-enter {
+            background: linear-gradient(45deg, var(--primary), #e08ba1);
+            color: white;
+            border: none;
+            padding: 12px 45px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            font-family: 'Amiri', serif;
+        }
+
+        .btn-enter:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(212, 106, 132, 0.3); }
+
+        /* المحتوى الرئيسي */
+        .main-container {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            padding: 40px 20px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header-title h1 {
+            font-family: 'Aref Ruqaa', serif;
+            color: var(--primary);
+            font-size: 42px;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid #f2dbe0;
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: var(--text-color);
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 106, 132, 0.25);
+        }
+
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        /* --- تصميم الظرف (محسن) --- */
+        .envelope-area {
+            display: flex;
+            justify-content: center;
+            padding: 120px 0 60px 0;
+            perspective: 1500px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 340px;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #e8aebc;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            transform-style: preserve-3d;
+        }
+
+        .flap {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #d46a84;
+            clip-path: polygon(0 0, 50% 55%, 100% 0);
+            transform-origin: top;
+            transition: 0.6s ease-in-out;
+            z-index: 5;
+        }
+        
+        .seal {
+            position: absolute; top: 45%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45px; height: 45px;
+            background: radial-gradient(circle, #f0d588, #c5a059);
+            border-radius: 50%;
+            z-index: 6;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; color: #8a6a28;
+            transition: opacity 0.4s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-family: 'Aref Ruqaa';
+        }
+
+        /* تنسيق الرسالة من الداخل */
+        .letter-paper {
+            position: absolute;
+            top: 10px; left: 15px;
+            width: calc(100% - 30px);
+            height: 180px;
+            background: #fffdf9; /* لون ورق قديم قليلاً */
+            padding: 25px;
+            /* تنسيق الخط داخل الرسالة */
+            font-family: 'Amiri', serif;
+            font-size: 19px;
+            line-height: 1.9;
+            color: #4a3b40;
+            text-align: right;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.8s ease, z-index 0.1s 0.6s;
+            z-index: 2;
+            border-radius: 4px;
+            overflow-y: auto;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+            background-image: linear-gradient(#eee 1px, transparent 1px);
+            background-size: 100% 30px; /* تسطير خفيف */
+        }
+        
+        /* تلوين اسم ماريا */
+        .highlight-name {
+            color: var(--primary);
+            font-weight: bold;
+            font-family: 'Aref Ruqaa', serif;
+        }
+
+        .pocket-left { position: absolute; bottom: 0; width: 100%; height: 100%; clip-path: polygon(0 0, 0% 100%, 50% 50%); background: #e09ba9; z-index: 3; pointer-events: none; }
+        .pocket-right { position: absolute; bottom: 0; width: 100%; height: 100%; clip-path: polygon(100% 0, 100% 100%, 50% 50%); background: #e09ba9; z-index: 3; pointer-events: none; }
+        .pocket-bottom { position: absolute; bottom: 0; width: 100%; height: 100%; clip-path: polygon(0 100%, 50% 50%, 100% 100%); background: #dda2b0; z-index: 4; pointer-events: none; }
+
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .seal { opacity: 0; }
+        
+        .envelope-wrapper.open .letter-paper {
+            transform: translateY(-220px);
+            height: 380px;
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        /* --- بطاقات الحب --- */
+        .love-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            padding-bottom: 40px;
+        }
+
+        .love-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(212, 106, 132, 0.05);
+            border: 1px solid #fff5f8;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(212, 106, 132, 0.15);
+            border-color: #f0cdd6;
+        }
+
+        .love-card h3 {
+            font-family: 'Aref Ruqaa', serif;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+        
+        .love-card p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #665;
+        }
+
+        .love-icon {
+            position: absolute; bottom: -15px; left: -15px;
+            font-size: 70px; opacity: 0.04; color: var(--primary); transform: rotate(-15deg);
+        }
+
+        /* Animations */
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes floatBackground { 0% { background-position: 0 0; } 100% { background-position: 50px 50px; } }
+        
+        @media (max-width: 600px) {
+            .header-title h1 { font-size: 32px; }
+            .envelope-wrapper { width: 300px; }
+            .letter-paper { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-sparkles"></div>
+
+    <div class="login-overlay" id="loginScreen">
+        <div class="login-card">
+            <h2 class="login-title">أهلاً بكِ يا ماري</h2>
+            <p style="color: #887; font-size: 16px; margin-bottom: 25px;">إلى الساكنة في الوتين.. أدخلي كلمة السر</p>
+            <input type="password" class="login-input" id="passwordField" placeholder="كلمة السر (احبك)">
+            <button class="btn-enter" onclick="checkPassword()">دخول</button>
+        </div>
+    </div>
+
+    <div class="main-container" id="mainContent">
+        
+        <div class="header-title">
+            <h1>يا <span style="color: var(--primary);">ماريا</span>.. أنتِ القصيدة والقافية</h1>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('letter')">💌 رسالتي إليكِ</button>
+            <button class="tab-btn" onclick="switchTab('reasons')">💖 حديث القلب</button>
+        </div>
+
+        <div id="letter" class="content-section active">
+            <div class="envelope-area">
+                <div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+                    <div class="envelope">
+                        <div class="flap"></div>
+                        <div class="seal">م</div> <div class="letter-paper">
+                            <p><strong>إلى ملاكي <span class="highlight-name">ماريا</span>..</strong></p>
+                            <br>
+                            <p>لم تكن صدفةً حين التقت أرواحنا، بل كان قدراً جميلاً ساقه الله ليزهر عمري بكِ.</p>
+                            <p>يا <span class="highlight-name">ماري</span>، أنتِ لستِ مجرد حبيبة عابرة، أنتِ المعنى الحقيقي للحياة في عيني. كل الحروف تقف عاجزة أمام وصف رقتكِ، وكل القصائد تخجل من جمال عينيكِ.</p>
+                            <p>أعدكِ أن أكون لكِ السند والأمان، وأن يظل قلبي ينبض باسمكِ ما حييت.</p>
+                            <br>
+                            <p style="text-align: left; font-size: 16px; color: var(--primary);">المتيم بكِ</p>
+                        </div>
+                        
+                        <div class="pocket-left"></div>
+                        <div class="pocket-right"></div>
+                        <div class="pocket-bottom"></div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; color: #a89; margin-top: 15px; font-size: 15px;">لمسة واحدة على الظرف ليقرأ قلبكِ ما بداخله 👆</p>
+        </div>
+
+        <div id="reasons" class="content-section">
+            <div class="love-grid">
+                <div class="love-card">
+                    <i class="fas fa-heart love-icon"></i>
+                    <h3>ملاذي الآمن</h3>
+                    <p>في جواركِ يا <span class="highlight-name">ماري</span>، يطمئن فؤادي وتزول مخاوفي، فكأنكِ حصن من حنان يحميني من قسوة العالم.</p>
+                </div>
+                <div class="love-card">
+                    <i class="fas fa-star love-icon"></i>
+                    <h3>آية في الحسن</h3>
+                    <p>أنتِ يا <span class="highlight-name">ماريا</span> استثناء في كل شيء، روحكِ النقية وقلبكِ الأبيض يجعلكِ أجمل نساء العالمين في نظري.</p>
+                </div>
+                <div class="love-card">
+                    <i class="fas fa-music love-icon"></i>
+                    <h3>ضحكتكِ سمفونية</h3>
+                    <p>حين تضحكين، تورق في روحي بساتين الفرح، ويصبح الكون كله أغنية جميلة تعزفها شفتاكِ.</p>
+                </div>
+                <div class="love-card">
+                    <i class="fas fa-home love-icon"></i>
+                    <h3>عيناكِ وطني</h3>
+                    <p>لقد سافرتُ في مدن كثيرة، لكنني لم أجد وطناً يحتويني بصدق إلا في عينيكِ يا جميلتي.</p>
+                </div>
+                <div class="love-card">
+                    <i class="fas fa-gem love-icon"></i>
+                    <h3>نور أيامي</h3>
+                    <p>وجودكِ يا <span class="highlight-name">ماري</span> هو النور الذي يبدد عتمة أيامي، أنتِ الشمس التي تشرق في قلبي كل صباح.</p>
+                </div>
+                <div class="love-card">
+                    <i class="fas fa-infinity love-icon"></i>
+                    <h3>أعظم أقدراي</h3>
+                    <p>أشكر الله في سري وعلانيتي أن وهبني إياكِ، فأنتِ الدعوة المستجابة وأجمل الأقدار.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function checkPassword() {
+            const input = document.getElementById('passwordField');
+            const overlay = document.getElementById('loginScreen');
+            const content = document.getElementById('mainContent');
+            
+            // تحقق مرن من كلمة السر
+            if (input.value.trim() === "احبك" || input.value.trim() === "أحبك") {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    content.style.display = 'block';
+                }, 1000);
+            } else {
+                input.style.borderColor = '#d46a84';
+                input.classList.add('error-shake');
+                input.value = '';
+                input.placeholder = 'حاولي مرة أخرى يا روحي..';
+                setTimeout(() => { input.style.borderColor = '#eecdd5'; }, 500);
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.content-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        document.getElementById('passwordField').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>
